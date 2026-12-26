@@ -1,0 +1,17 @@
+id,region,codigo,poblacion_2024,escuelas_artisticas,deficit_especialistas,deficit_especialistas_horas,sueldos_rotacion,talleres_escolares,superior_artes,museos,galerias_salas,centros_culturales,teatros,bibliotecas,puntos_cultura,puntos_financiados,organizaciones,participacion,artistas_educadores,academias_talleres,orquestas_coros,cultores,fiestas
+AP,Arica y Parinacota,15,244569,1,26.6,162,sd,nb,nb,6,2,3,2,6,24,9,98,79.6,sd,sd,sd,nb,nb
+TA,Tarapacá,1,369806,1,51.7,487,sd,nb,nb,16,0,9,4,10,19,7,120,82.4,sd,sd,sd,nb,nb
+AN,Antofagasta,2,635416,1,44.8,665,sd,nb,nb,14,2,8,2,8,17,9,169,84.2,sd,sd,sd,nb,nb
+AT,Atacama,3,299180,3,32.9,267,sd,nb,nb,9,0,7,2,8,33,15,63,sd,141,38,sd,nb,nb
+CO,Coquimbo,4,832864,7,33.1,631,sd,nb,nb,23,1,12,3,20,44,22,217,sd,sd,sd,sd,nb,nb
+VS,Valparaíso,5,1896053,3,28.8,1238,sd,nb,nb,76,5,34,15,36,84,45,456,sd,sd,sd,sd,nb,nb
+RM,Metropolitana,13,7400741,2,28.5,3818,sd,nb,nb,116,17,46,31,62,85,43,1582,sd,sd,sd,sd,nb,nb
+LI,O’Higgins,6,987228,0,26.2,610,sd,nb,nb,27,2,21,14,35,32,15,142,sd,sd,sd,sd,nb,nb
+ML,Maule,7,1123008,3,31.5,888,sd,nb,nb,24,1,18,14,24,63,31,158,70.4,sd,sd,sd,nb,nb
+NB,Ñuble,16,512289,sd,26.7,369,sd,nb,nb,14,2,6,4,19,21,8,83,68.0,sd,sd,sd,nb,nb
+BI,Biobío,8,1613059,6,25.7,970,sd,nb,nb,31,5,17,10,28,18,12,212,sd,sd,sd,sd,nb,nb
+AR,La Araucanía,9,1010423,2,33.9,975,sd,nb,nb,29,2,13,4,29,19,11,178,sd,sd,sd,sd,nb,nb
+LR,Los Ríos,14,398230,2,31.4,365,sd,nb,nb,23,2,10,2,8,31,12,132,sd,sd,sd,sd,nb,nb
+LL,Los Lagos,10,890284,6,26.3,593,sd,nb,nb,36,3,16,6,23,29,14,172,sd,sd,sd,sd,nb,nb
+AI,Aysén,11,100745,0,20.5,67,sd,nb,nb,16,0,5,1,13,26,10,50,62.0,sd,sd,sd,nb,nb
+MA,Magallanes,12,166537,0,21.1,87,sd,nb,nb,25,3,3,2,11,26,8,78,sd,sd,sd,sd,nb,nb

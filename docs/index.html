@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dónde se enseña arte en Chile · Roberto Layi</title>
+<meta name="description" content="Mapa de lo que las bases públicas registran sobre la educación artística en Chile, y de lo que no registran.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' fill='%23FFCC00'/%3E%3Cpath d='M2 2h6v6z' fill='%23000'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800&family=Archivo:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<style>
+/* Mismo sistema del sitio: punto, línea y plano. Los colores y las letras vienen de robertolayi.art */
+:root{color-scheme:light dark;--papel:light-dark(#FFFFFF,#0E0E0E);--tinta:light-dark(#000000,#F2F2F2);--gris:#979A9B;--gris-claro:light-dark(#ECEDED,#232424);--texto2:light-dark(#4D5052,#B9BCBD);--amarillo:#FFCC00;--rojo:#E2001A;--regla:1px solid var(--tinta);
+--publica:var(--tinta);--subvencionada:#009FE3;--pagada:#E5007D;--delegada:#979A9B;
+--r1:light-dark(#FFF1B0,#4A3B00);--r2:light-dark(#FFCC00,#8A6E00);--r3:light-dark(#B98A00,#CFA600);--r4:light-dark(#5E4500,#FFE066)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 15px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}button{font:inherit;color:inherit;border-radius:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--amarillo);outline-offset:2px}
+h1,h2,h3{font-family:"Big Shoulders Display",Archivo,sans-serif;font-weight:800;letter-spacing:.005em;margin:0}
+.ancho{max-width:1440px;margin:0 auto;padding:0 clamp(12px,2.5vw,28px)}
+.cabecera{position:sticky;top:0;z-index:1100;background:var(--papel)}
+.cabecera .ancho>nav{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr)) auto;border-bottom:var(--regla)}
+.cabecera a{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-family:"Big Shoulders Display",sans-serif;font-weight:700;font-size:clamp(16px,1.45vw,21px);border-right:var(--regla);white-space:nowrap}
+.cabecera a:hover,.cabecera a[aria-current]{background:var(--tinta);color:var(--papel)}
+.cabecera .mini{width:42px;padding:0 12px 0 0;color:var(--rojo)}.cabecera .mini:hover{background:none;color:var(--rojo)}.mini svg{width:26px;height:auto;display:block}
+.idiomas{display:flex;gap:2px;font-size:13px;align-items:center;padding-left:8px}
+.idiomas button{border:0;background:none;padding:6px 8px;min-height:32px;font-weight:500}.idiomas button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+@media(max-width:760px){.cabecera .ancho>nav{display:flex;overflow-x:auto;scrollbar-width:none}.cabecera a{flex:none;font-size:17px}.idiomas{flex:none}}
+.banda{background:var(--amarillo);color:#000;border-bottom:2px solid #000}
+.banda .ancho{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:18px clamp(18px,3.5vw,40px);align-items:end;padding-top:clamp(20px,3vw,36px);padding-bottom:clamp(20px,3vw,36px)}
+.banda h1{font-size:clamp(36px,4.8vw,72px);line-height:.88;text-wrap:balance}.banda p{margin:0;max-width:52ch}
+@media(max-width:900px){.banda .ancho{grid-template-columns:auto 1fr}.banda p{grid-column:1/-1}}
+.obra{display:grid;grid-template-columns:minmax(200px,250px) minmax(0,1fr) minmax(260px,330px);border-bottom:var(--regla)}
+.capas{border-right:var(--regla);padding-bottom:14px}
+.capas h3{font-size:18px;font-weight:700;padding:12px 10px 4px 0}
+.capas button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--gris-claro);background:none;padding:5px 10px 5px 6px;min-height:32px;font-size:14px;line-height:1.25}
+.capas button:hover{background:var(--gris-claro)}.capas button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+.capas svg,.leyenda svg,.estados svg,.filtro svg{flex:none;width:14px;height:14px}
+.lienzo{position:relative;border-right:var(--regla)}
+.marco{position:sticky;top:45px}
+#mapa{height:calc(100vh - 45px);min-height:560px;max-height:940px;background:var(--gris-claro);font:inherit}
+.leaflet-tile-pane{filter:grayscale(1) contrast(.85) brightness(1.08)}
+@media(prefers-color-scheme:dark){.leaflet-tile-pane{filter:grayscale(1) invert(1) contrast(.8) brightness(.8)}}
+.leaflet-container a.leaflet-control-zoom-in,.leaflet-container a.leaflet-control-zoom-out{border-radius:0;background:var(--papel);color:var(--tinta);border-color:var(--tinta)}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:var(--regla);border-radius:0;box-shadow:none}
+.leaflet-container .leaflet-control-attribution{background:var(--papel);color:var(--tinta);font-size:11px}.leaflet-container .leaflet-control-attribution a{color:inherit;text-decoration:underline}
+.leaflet-tooltip{border:var(--regla);border-radius:0;box-shadow:none;background:var(--papel);color:var(--tinta);font:500 13px/1.35 Archivo,sans-serif;padding:5px 8px;white-space:normal;width:max-content;max-width:230px}.leaflet-tooltip::before{display:none}
+.region{stroke:var(--tinta);stroke-width:.8;fill:transparent;outline:none}.region.elegida{stroke-width:3}
+.region.zsd{stroke-dasharray:4 4;pointer-events:none}
+.region.f-r1{fill:var(--r1)}.region.f-r2{fill:var(--r2)}.region.f-r3{fill:var(--r3)}.region.f-r4{fill:var(--r4)}.region.f-sd{fill:url(#t-sd)}.region.f-nb{fill:url(#t-nb)}
+.region.f-sd,.region.f-nb{fill-opacity:.8}
+.region.f-r1,.region.f-r2,.region.f-r3,.region.f-r4{fill-opacity:.82}
+.circulo{fill:var(--amarillo);stroke:#000;stroke-width:1.2;fill-opacity:.88}.circulo.cero{fill:var(--papel)}
+.zonas{position:absolute;right:10px;top:10px;z-index:900;display:flex;flex-direction:column;align-items:stretch}.zonas button{border:var(--regla);background:var(--papel);min-height:32px;padding:3px 10px;font-size:13px;text-align:left;margin-bottom:-1px}.zonas button:hover{background:var(--amarillo);color:#000}
+.sinfondo{position:absolute;left:10px;bottom:26px;z-index:900;background:var(--papel);border:var(--regla);padding:6px 9px;font-size:12px;max-width:240px;margin:0}
+.lee{padding:12px 0 16px 16px}
+.lee h2{font-size:clamp(26px,2.3vw,34px);line-height:.94;margin-bottom:10px;text-wrap:balance}
+.dato{background:var(--amarillo);color:#000;padding:8px 12px;margin:0 0 12px;min-height:66px}
+.dato b{display:block;font:800 30px/1 "Big Shoulders Display",sans-serif;font-variant-numeric:tabular-nums}.dato span{font-size:13px;display:block}
+.lee p{margin:0 0 10px;font-size:14px}.lee .chico{font-size:13px;color:var(--texto2);overflow-wrap:anywhere}
+.medida,.filtro{display:flex;flex-wrap:wrap;margin:0 0 12px}.medida button,.filtro button{border:var(--regla);background:none;padding:4px 9px;min-height:32px;font-size:13px;margin:0 -1px -1px 0;display:inline-flex;gap:6px;align-items:center}
+.medida button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}.filtro button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.leyenda{list-style:none;margin:0 0 12px;padding:0;font-size:13px}.leyenda li{display:flex;gap:8px;align-items:center;padding:1px 0}
+.perfil{border-top:var(--regla);margin-top:14px}.perfil h3{font-size:20px;font-weight:700;margin:8px 0 4px}
+.perfil dl{margin:0;font-size:13px}.perfil dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--gris-claro);padding:3px 0}.perfil dd{margin:0;flex:none;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:1080px){.obra{grid-template-columns:minmax(190px,230px) minmax(0,1fr)}.lienzo{border-right:0}.lee{grid-column:1/-1;border-top:var(--regla);padding-left:0;display:block}}
+@media(max-width:760px){.obra{display:flex;flex-direction:column}.capas{border:0;border-bottom:var(--regla);padding:10px 0}.capas .botones{display:none}.elige{display:block!important}.marco{position:relative;top:0}#mapa{height:72vh;min-height:460px}}
+.elige{display:none}.elige select{width:100%;min-height:44px;font:inherit;font-size:16px;color:inherit;background:var(--papel);border:var(--regla);border-radius:0;padding:0 10px}.elige label{font-size:12px;color:var(--texto2)}
+section.bloque{padding:clamp(28px,4vw,48px) 0 0}
+.bloque h2{font-size:clamp(30px,3.6vw,48px);line-height:.92;margin-bottom:10px;text-wrap:balance}.bloque>p{max-width:68ch;margin:0 0 14px}
+.estados{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:0 0 14px;padding:0;font-size:13px}.estados li{display:flex;gap:7px;align-items:center}
+.rueda{position:relative;overflow-x:auto;border:var(--regla)}
+table{border-collapse:collapse;font-size:13px}
+.matriz{width:100%;min-width:760px;table-layout:fixed}.matriz col.n{width:250px}
+.matriz thead th{height:104px;vertical-align:bottom;padding:0 0 6px;font-weight:500}.matriz thead span{writing-mode:vertical-rl;text-orientation:sideways;transform:rotate(180deg);white-space:nowrap;display:inline-block}
+.matriz tbody th{text-align:left;font-weight:400;padding:0 8px;border-top:1px solid var(--gris-claro);position:sticky;left:0;background:var(--papel);line-height:1.2}
+.matriz tbody th button{border:0;background:none;padding:4px 0;text-align:left;width:100%}.matriz tbody th button:hover{text-decoration:underline}
+.matriz td{padding:1px;border-top:1px solid var(--gris-claro);height:27px}.matriz td svg{display:block;width:100%;height:25px}
+.matriz tr.grupo th{font:700 17px/1 "Big Shoulders Display",sans-serif;padding:10px 8px 4px}
+@media(max-width:760px){.matriz col.n{width:170px}}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px clamp(24px,4vw,52px)}
+.dos h3{font-size:22px;font-weight:700;border-top:var(--regla);padding-top:8px;margin-bottom:6px}.dos p{margin:0 0 10px;font-size:14px;max-width:62ch}
+.fuentes{list-style:none;margin:0;padding:0;font-size:13px}.fuentes li{padding:7px 0;border-bottom:1px solid var(--gris-claro);overflow-wrap:anywhere}
+.boton{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;background:var(--tinta);color:var(--papel);text-decoration:none;font-weight:500;font-size:14px;margin:0 8px 8px 0}.boton:hover{background:var(--amarillo);color:#000}
+footer{border-top:var(--regla);margin-top:48px;padding:12px 0 32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media print{.cabecera,.capas,.medida,.filtro,.boton{display:none!important}.obra{display:block}#mapa{height:150mm}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="t-sd" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="var(--papel)"/><rect width="2.4" height="7" fill="var(--gris)"/></pattern>
+<pattern id="t-nb" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="var(--papel)"/><circle cx="4.5" cy="4.5" r="1.2" fill="var(--gris)"/></pattern>
+</defs></svg>
+<header class="cabecera"><div class="ancho"><nav aria-label="robertolayi.art" id="nav"></nav></div></header>
+<div class="banda"><div class="ancho"><svg width="60" height="60" viewBox="0 0 10 10" aria-hidden="true"><path d="M.6 .6H9.4V9.4Z" fill="#FFCC00" stroke="#000" stroke-width=".8"/></svg><h1 data-t="titulo"></h1><p data-t="intro"></p></div></div>
+<main class="ancho">
+  <div class="obra">
+    <div class="capas"><div class="elige"><label for="sel" data-t="capa"></label><select id="sel"></select></div><div class="botones" id="capas"></div></div>
+    <div class="lienzo"><div class="marco"><div id="mapa" role="region"></div><div class="zonas" id="zonas" role="group"></div><p class="sinfondo" id="sinfondo" data-t="sinfondo" hidden></p></div></div>
+    <div class="lee" id="lee"></div>
+  </div>
+  <section class="bloque"><h2 data-t="matrizT"></h2><p id="matrizP"></p><ul class="estados" id="estados"></ul><div class="rueda" id="matriz" tabindex="0"></div></section>
+  <section class="bloque"><div class="dos">
+    <div><h3 data-t="limT"></h3><p data-t="lim1"></p><p data-t="lim2"></p><h3 data-t="faltaT"></h3><p data-t="falta"></p><p><a class="boton" id="correo" data-t="escribe"></a><a class="boton" href="datos/valores_regiones.csv" download data-t="csv"></a></p></div>
+    <div><h3 data-t="fuentesT"></h3><ul class="fuentes" id="fuentes"></ul></div>
+  </div></section>
+  <footer><span>Roberto Layi, Santiago de Chile</span><span id="fecha"></span><span><a href="https://robertolayi.art/#observatorio" data-t="volver"></a></span></footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+/* AJUSTES: lo que puedes cambiar sin riesgo */
+const AJUSTES = {
+  correo: 'roberto.layi@gmail.com',
+  capaInicial: 'escuelas',   // código de la capa que se ve al entrar
+  radioMayor: 26,            // tamaño del círculo más grande
+  punto: 1.1                 // tamaño de cada escuela en el mapa
+};
+const T = {
+es:{zonas:['Todo Chile','Norte','Centro','Sur','Austral','Rapa Nui'],fichas:'Fichas',taller:'Taller',oficina:'Oficina',observatorio:'Observatorio',sobre:'Sobre mí',titulo:'Dónde se enseña arte en Chile',intro:'Las bases públicas saben dónde está cada escuela y cada museo inscrito. De quienes enseñan arte dicen mucho menos. Este mapa reúne lo que está registrado y deja a la vista los casilleros vacíos.',capa:'Capa del mapa',escuela:'Escuela',trabajo:'Trabajo',espacios:'Espacios',comunidad:'Comunidad',cantidad:'Cantidad',tasa:'Por 100 mil habitantes',por100:'por 100 mil hab.',toca:'Toca una región para ver su cifra.',pais:'En todo el país',regionesDato:'regiones con dato',cero:'ninguno en el registro',sd:'Buscado, sin dato',nb:'Todavía no buscado',dato:'Con dato',ceroL:'Cero en el registro',publica:'Pública',subvencionada:'Particular subvencionada',pagada:'Particular pagada',delegada:'Administración delegada',publicaN:'Pública reúne municipios, corporaciones municipales y Servicios Locales (SLEP).',limite:'Límite del dato',fuente:'Fuente',anio:'Año',todo:'Todo lo que sabemos de esta región',horas:'horas semanales faltantes',matrizT:'Los casilleros vacíos',matrizP:(d,n,s,b)=>`De ${n} casilleros, uno por región y por capa, ${d} tienen una cifra. En ${s} buscamos y no encontramos. Otros ${b} esperan que alguien los busque. Toca una fila para llevarla al mapa.`,limT:'Cómo leer este mapa',lim1:'Las capas vienen de años y registros distintos: sirven para comparar regiones dentro de una misma capa, no para sumar una capa con otra. Muchos registros son voluntarios. Un cero significa que nadie se inscribió ahí, y eso no equivale a que no haya vida artística.',lim2:'Los límites regionales son referenciales, simplificados desde la cartografía de la Biblioteca del Congreso Nacional. La línea punteada marca la zona sin demarcar del Campo de Hielo Sur. El fondo es de OpenStreetMap.',faltaT:'Lo que falta',falta:'Si conoces un taller, una escuela o un registro que este mapa no muestra, escríbeme. Reviso cada aporte y su fuente antes de publicarlo.',escribe:'Avisar de una omisión',csv:'Descargar los datos (CSV)',fuentesT:'Fuentes',act:'Datos actualizados el',volver:'Volver al Observatorio',sinfondo:'El fondo de OpenStreetMap no está disponible en esta vista. Los datos sí.',admin:'Administración',error:'No se pudieron cargar los datos del mapa.',loc:'es-CL',asunto:'Omisión en el mapa de educación artística'},
+en:{zonas:['All of Chile','North','Centre','South','Far south','Rapa Nui'],fichas:'Cards',taller:'Workshop',oficina:'Office',observatorio:'Observatory',sobre:'About',titulo:'Where art is taught in Chile',intro:'Public databases know where every school and every registered museum is. They say much less about those who teach art. This map gathers what is on record and leaves the empty boxes in plain sight.',capa:'Map layer',escuela:'School',trabajo:'Labour',espacios:'Spaces',comunidad:'Community',cantidad:'Count',tasa:'Per 100,000 people',por100:'per 100,000 people',toca:'Tap a region to see its figure.',pais:'Nationwide',regionesDato:'regions with data',cero:'none on record',sd:'Searched, no data',nb:'Not searched yet',dato:'With data',ceroL:'Zero on record',publica:'Public',subvencionada:'State-subsidised private',pagada:'Fee-paying private',delegada:'Delegated administration',publicaN:'Public covers municipalities, municipal corporations and Local Education Services (SLEP).',limite:'Limits of the data',fuente:'Source',anio:'Year',todo:'All we know about this region',horas:'weekly hours missing',matrizT:'The empty boxes',matrizP:(d,n,s,b)=>`Of ${n} boxes, one per region and layer, ${d} hold a figure. In ${s} we looked and found nothing. Another ${b} are waiting for someone to look. Tap a row to take it to the map.`,limT:'How to read this map',lim1:'The layers come from different years and registers: use them to compare regions within one layer, not to add layers together. Many registers are voluntary. A zero means nobody signed up there, which is not the same as having no artistic life.',lim2:'Regional boundaries are for reference only, simplified from the Library of Congress of Chile. The dashed line marks the undemarcated area of the Southern Ice Field. The background is OpenStreetMap.',faltaT:'What is missing',falta:'If you know of a workshop, a school or a register this map does not show, write to me. I check every contribution and its source before publishing it.',escribe:'Report an omission',csv:'Download the data (CSV)',fuentesT:'Sources',act:'Data updated on',volver:'Back to the Observatory',sinfondo:'The OpenStreetMap background is not available in this view. The data are.',admin:'Administration',error:'The map data could not be loaded.',loc:'en-GB',asunto:'Omission in the arts education map'},
+pt:{zonas:['Todo o Chile','Norte','Centro','Sul','Extremo sul','Rapa Nui'],fichas:'Fichas',taller:'Oficina',oficina:'Escritório',observatorio:'Observatório',sobre:'Sobre mim',titulo:'Onde se ensina arte no Chile',intro:'As bases públicas sabem onde está cada escola e cada museu inscrito. De quem ensina arte dizem muito menos. Este mapa reúne o que está registrado e deixa à vista as casas vazias.',capa:'Camada do mapa',escuela:'Escola',trabajo:'Trabalho',espacios:'Espaços',comunidad:'Comunidade',cantidad:'Quantidade',tasa:'Por 100 mil habitantes',por100:'por 100 mil hab.',toca:'Toque numa região para ver sua cifra.',pais:'Em todo o país',regionesDato:'regiões com dado',cero:'nenhum no registro',sd:'Procurado, sem dado',nb:'Ainda não procurado',dato:'Com dado',ceroL:'Zero no registro',publica:'Pública',subvencionada:'Particular subvencionada',pagada:'Particular paga',delegada:'Administração delegada',publicaN:'Pública reúne municípios, corporações municipais e Serviços Locais de Educação (SLEP).',limite:'Limite do dado',fuente:'Fonte',anio:'Ano',todo:'Tudo o que sabemos desta região',horas:'horas semanais em falta',matrizT:'As casas vazias',matrizP:(d,n,s,b)=>`De ${n} casas, uma por região e por camada, ${d} têm uma cifra. Em ${s} procuramos e não encontramos. Outras ${b} esperam que alguém as procure. Toque numa linha para levá-la ao mapa.`,limT:'Como ler este mapa',lim1:'As camadas vêm de anos e registros diferentes: servem para comparar regiões dentro de uma mesma camada, não para somar uma camada com outra. Muitos registros são voluntários. Um zero significa que ninguém se inscreveu ali, e isso não equivale a não haver vida artística.',lim2:'Os limites regionais são referenciais, simplificados a partir da cartografia da Biblioteca do Congresso Nacional do Chile. A linha tracejada marca a zona sem demarcação do Campo de Gelo Sul. O fundo é do OpenStreetMap.',faltaT:'O que falta',falta:'Se você conhece um ateliê, uma escola ou um registro que este mapa não mostra, escreva-me. Reviso cada contribuição e sua fonte antes de publicá-la.',escribe:'Avisar de uma omissão',csv:'Baixar os dados (CSV)',fuentesT:'Fontes',act:'Dados atualizados em',volver:'Voltar ao Observatório',sinfondo:'O fundo do OpenStreetMap não está disponível nesta visualização. Os dados, sim.',admin:'Administração',error:'Não foi possível carregar os dados do mapa.',loc:'pt-BR',asunto:'Omissão no mapa de educação artística'}
+};
+const GRUPOS = ['escuela','trabajo','espacios','comunidad'], ADMIN = ['subvencionada','publica','pagada','delegada'];
+const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pq = new URLSearchParams(location.search);
+let lang = 'es'; try { lang = localStorage.getItem('idioma') || lang; } catch (e) {}
+if (T[pq.get('idioma')]) lang = pq.get('idioma'); if (!T[lang]) lang = 'es';
+const t = k => T[lang][k], tx = o => o ? (o[lang] || o.es) : '', esNum = v => typeof v === 'number';
+const num = (v, d = 0) => v.toLocaleString(t('loc'), { minimumFractionDigits: d, maximumFractionDigits: d });
+const ZONAS = [[[-55.6,-75.6],[-17.6,-66.6]],[[-29.6,-71.8],[-17.6,-67]],[[-36.6,-73],[-29.4,-69.6]],[[-43.8,-74.6],[-36.4,-70.8]],[[-55.8,-76],[-43.6,-66.6]],[[-27.21,-109.47],[-27.04,-109.21]]];
+let D, E, mezcla = [], capa, medida = 'cantidad', elegida = null, visibles = new Set(ADMIN), mapa, capaReg, encima, lienzo, centros = {};
+
+const dibujo = k => ({
+  puntos: '<circle cx="2.5" cy="4" r="1.6"/><circle cx="7.5" cy="2.5" r="1.6"/><circle cx="6" cy="7.5" r="1.6"/>',
+  nombres: '<path d="M.8 .8H9.2V9.2Z" fill="#FFCC00" stroke="currentColor"/>',
+  conteo: '<circle cx="5" cy="5" r="4" fill="#FFCC00" stroke="currentColor"/>',
+  porcentaje: '<rect x=".8" y=".8" width="8.4" height="8.4" fill="#B98A00" stroke="currentColor"/>',
+  sd: '<rect x=".8" y=".8" width="8.4" height="8.4" fill="url(#t-sd)" stroke="currentColor"/>',
+  nb: '<rect x=".8" y=".8" width="8.4" height="8.4" fill="url(#t-nb)" stroke="currentColor"/>',
+  cero: '<circle cx="5" cy="5" r="3" fill="var(--papel)" stroke="currentColor"/>' }[k]);
+const icono = k => `<svg viewBox="0 0 10 10" fill="currentColor" aria-hidden="true">${dibujo(k)}</svg>`;
+const muestra = c => `<svg viewBox="0 0 10 10" aria-hidden="true"><rect x=".8" y=".8" width="8.4" height="8.4" fill="${c}" stroke="currentColor"/></svg>`;
+const bola = c => `<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="${c}"/></svg>`;
+const hayDato = c => Object.values(c.valores).some(esNum);
+const tipoIcono = c => hayDato(c) ? c.tipo : (Object.values(c.valores)[0] === 'nb' ? 'nb' : 'sd');
+const enTasa = () => capa.tipo === 'conteo' && hayDato(capa) && medida === 'tasa';
+const uno = u => ({ people: 'person' }[u] || u.replace(/organizaciones$/, 'organización').replace(/organizações$/, 'organização').replace(/s$/, ''));
+const cifra = (c, id, tasa) => { const v = c.valores[id]; return !esNum(v) ? v : tasa ? v / D.regiones[id].poblacion * 1e5 : v; };
+function texto(c, id, tasa) {
+  const v = cifra(c, id, tasa); if (!esNum(v)) return t(v);
+  if (c.tipo === 'porcentaje') return num(v, 1) + ' %';
+  return tasa ? num(v, 1) + ' ' + t('por100') : v === 0 ? t('cero') : num(v) + ' ' + (v === 1 ? uno(tx(c.unidad)) : tx(c.unidad));
+}
+function tramos() {
+  const v = Object.keys(D.regiones).map(i => cifra(capa, i, enTasa())).filter(esNum), a = Math.min(...v), b = Math.max(...v), p = (b - a) / 4 || 1;
+  return { de: x => Math.min(4, Math.floor((x - a) / p) + 1), lista: [0, 1, 2, 3].map(i => [a + i * p, a + (i + 1) * p]) };
+}
+
+/* ---------- Mapa ---------- */
+function centro(g) {
+  const anillos = (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).map(p => p[0]);
+  let mejor = [0];
+  for (const r of anillos) { let a = 0, x = 0, y = 0; for (let i = 0; i < r.length - 1; i++) { const k = r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1]; a += k; x += (r[i][0] + r[i + 1][0]) * k; y += (r[i][1] + r[i + 1][1]) * k; } if (Math.abs(a) > mejor[0]) mejor = [Math.abs(a), y / (3 * a), x / (3 * a)]; }
+  return [mejor[1], mejor[2]];
+}
+function iniciarMapa(geo) {
+  mapa = L.map('mapa', { zoomSnap: .25, minZoom: 3, maxZoom: 17, scrollWheelZoom: false, attributionControl: true });
+  mapa.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+  const sinFondo = () => { $('sinfondo').hidden = false; };
+  if (location.protocol === 'file:') { sinFondo(); mapa.attributionControl.addAttribution('Límites: BCN'); }
+  else {
+    const fondo = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(mapa);
+    let bien = false; fondo.on('tileload', () => { bien = true; $('sinfondo').hidden = true; }); fondo.on('tileerror', () => { if (!bien) sinFondo(); });
+  }
+  mapa.fitBounds(ZONAS[0]);
+  // La rueda del ratón solo acerca después de tocar el mapa, para no atrapar a quien baja por la página.
+  mapa.on('click', () => mapa.scrollWheelZoom.enable()); $('mapa').addEventListener('mouseleave', () => mapa.scrollWheelZoom.disable());
+  lienzo = L.canvas({ padding: .3 });
+  capaReg = L.geoJSON(geo, { style: () => ({ className: 'region', fill: true, color: null }), onEachFeature: (f, l) => {
+    const id = f.properties.id; if (id === 'ZSD') return;
+    centros[id] = centro(f.geometry);
+    l.bindTooltip(() => `${esc(D.regiones[id].nombre)}<br>${esc(texto(capa, id, enTasa()))}`, { sticky: true });
+    l.on('click', () => elegir(id));
+  } }).addTo(mapa);
+  encima = L.layerGroup().addTo(mapa);
+}
+function pintarRegiones() {
+  const zonas = hayDato(capa) && (capa.tipo === 'porcentaje' || enTasa()), tr = zonas ? tramos() : null;
+  capaReg.eachLayer(l => {
+    const id = l.feature.properties.id, el = l.getElement(); if (!el) return;
+    let k = 'region'; if (id === 'ZSD') k += ' zsd'; else {
+      const v = cifra(capa, id, enTasa());
+      if (!esNum(v)) k += ' f-' + v; else if (tr) k += ' f-r' + tr.de(v);
+      if (id === elegida) { k += ' elegida'; l.bringToFront(); }
+    }
+    el.setAttribute('class', k + ' leaflet-interactive'); ['stroke', 'fill', 'stroke-width', 'fill-opacity', 'stroke-opacity', 'stroke-dasharray'].forEach(a => el.removeAttribute(a));
+  });
+}
+function resolver(v) { const s = document.createElement('i'); s.style.color = `var(${v})`; document.body.append(s); const c = getComputedStyle(s).color; s.remove(); return c; }
+function pintarEncima() {
+  encima.clearLayers();
+  if (capa.tipo === 'puntos') { const c = Object.fromEntries(ADMIN.map(g => [g, resolver('--' + g)])), radio = AJUSTES.punto + Math.max(0, mapa.getZoom() - 4.5) * .45; mezcla.forEach(([g, p]) => { if (visibles.has(g)) L.circleMarker(p, { renderer: lienzo, radius: radio, stroke: false, fillColor: c[g], fillOpacity: .85, interactive: false }).addTo(encima); }); }
+  else if (capa.tipo === 'nombres') E.nombres.filter(n => n.punto).forEach(n => L.marker(n.punto, { alt: n.nombre, icon: L.divIcon({ className: '', iconSize: [15, 15], html: '<svg viewBox="0 0 10 10" width="15" height="15"><path d="M.8 .8H9.2V9.2Z" fill="#FFCC00" stroke="#000"/></svg>' }) }).bindTooltip(`${esc(n.nombre)}<br>${esc(n.comuna)}, ${esc(t(n.administracion).toLowerCase())}<br>RBD ${esc(n.rbd)}`).addTo(encima));
+  else if (capa.tipo === 'conteo' && !enTasa()) {
+    const ids = Object.keys(D.regiones).filter(i => esNum(capa.valores[i])).sort((a, b) => capa.valores[b] - capa.valores[a]), m = Math.max(...ids.map(i => capa.valores[i]));
+    ids.forEach(i => { const v = capa.valores[i]; L.circleMarker(centros[i], { radius: v ? Math.max(3, Math.sqrt(v / m) * AJUSTES.radioMayor) : 4, className: 'circulo' + (v ? '' : ' cero'), color: '#000', weight: 1.2, fillColor: v ? '#FFCC00' : '#fff', fillOpacity: .88 }).bindTooltip(`${esc(D.regiones[i].nombre)}<br>${esc(texto(capa, i))}`).on('click', () => elegir(i)).addTo(encima); });
+  }
+}
+
+/* ---------- Panel ---------- */
+function leyenda() {
+  if (!hayDato(capa)) return '';
+  const vs = Object.values(capa.valores), li = [];
+  if (capa.tipo === 'porcentaje' || enTasa()) tramos().lista.forEach(([a, b], i) => li.push([muestra(`var(--r${i + 1})`), `${num(a, 1)} – ${num(b, 1)}${capa.tipo === 'porcentaje' ? ' %' : ''}`]));
+  if (capa.tipo === 'conteo' && !enTasa() && vs.includes(0)) li.push([icono('cero'), t('ceroL')]);
+  for (const k of ['sd', 'nb']) if (vs.includes(k)) li.push([icono(k), t(k)]);
+  return li.length ? `<ul class="leyenda">${li.map(([s, x]) => `<li>${s}${esc(x)}</li>`).join('')}</ul>` : '';
+}
+function pintarPanel() {
+  const n = Object.values(capa.valores).filter(esNum).length, id = elegida, dato = hayDato(capa);
+  let grande, chico;
+  if (id) { grande = texto(capa, id, enTasa()); chico = D.regiones[id].nombre + (capa.valores_extra && esNum(capa.valores_extra[id]) ? `, ${num(capa.valores_extra[id])} ${t('horas')}` : ''); }
+  else if (!dato) { grande = t(Object.values(capa.valores)[0]); chico = t('pais'); }
+  else { grande = capa.tipo === 'porcentaje' || n < 16 ? `${n} / 16 ${t('regionesDato')}` : `${num(capa.suma)} ${tx(capa.unidad)}`; chico = capa.tipo === 'porcentaje' || n < 16 ? t('toca') : `${t('pais')}. ${t('toca')}`; }
+  const med = capa.tipo === 'conteo' && dato && n > 1 ? `<div class="medida" role="group">${['cantidad', 'tasa'].map(m => `<button data-m="${m}" aria-pressed="${medida === m}">${t(m)}</button>`).join('')}</div>` : '';
+  const fil = capa.tipo === 'puntos' ? `<div class="filtro" role="group" aria-label="${t('admin')}">${ADMIN.map(g => { const s = id ? capa.administracion[id][g] : Object.values(capa.administracion).reduce((a, x) => a + x[g], 0); return `<button data-g="${g}" aria-pressed="${visibles.has(g)}">${bola(`var(--${g})`)}${t(g)} ${num(s)}</button>`; }).join('')}</div><p class="chico">${t('publicaN')}</p>` : '';
+  const per = id ? `<div class="perfil"><h3>${esc(D.regiones[id].nombre)}</h3><p class="chico">${t('todo')}</p><dl>${D.capas.map(c => `<div><dt>${esc(tx(c.titulo))}</dt><dd>${esNum(c.valores[id]) ? num(c.valores[id], c.tipo === 'porcentaje' ? 1 : 0) + (c.tipo === 'porcentaje' ? ' %' : '') : t(c.valores[id])}</dd></div>`).join('')}</dl></div>` : '';
+  $('lee').innerHTML = `<h2>${esc(tx(capa.titulo))}</h2><div class="dato" aria-live="polite"><b>${esc(grande)}</b><span>${esc(chico)}</span></div>${med}${fil}${leyenda()}<p>${esc(tx(capa.lectura))}</p>${capa.limite ? `<p class="chico"><b>${t('limite')}.</b> ${esc(tx(capa.limite))}</p>` : ''}${capa.fuente ? `<p class="chico"><b>${t('fuente')}.</b> <a href="${esc(capa.url)}">${esc(capa.fuente)}</a>. ${t('anio')}: ${esc(capa.anio)}.</p>` : ''}${per}`;
+  $('lee').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { medida = b.dataset.m; pintar(); });
+  $('lee').querySelectorAll('[data-g]').forEach(b => b.onclick = () => { const g = b.dataset.g; visibles.has(g) ? visibles.delete(g) : visibles.add(g); pintar(); $('lee').querySelector(`[data-g=${g}]`).focus(); });
+}
+function pintarListas() {
+  const de = g => D.capas.filter(c => c.grupo === g);
+  $('capas').innerHTML = GRUPOS.map(g => `<h3>${t(g)}</h3>${de(g).map(c => `<button data-c="${c.id}" aria-pressed="${c === capa}">${icono(tipoIcono(c))}<span>${esc(tx(c.titulo))}</span></button>`).join('')}`).join('');
+  $('sel').innerHTML = GRUPOS.map(g => `<optgroup label="${t(g)}">${de(g).map(c => `<option value="${c.id}" ${c === capa ? 'selected' : ''}>${esc(tx(c.titulo))}</option>`).join('')}</optgroup>`).join('');
+  $('capas').querySelectorAll('button').forEach(b => b.onclick = () => { poner(b.dataset.c); $('capas').querySelector(`[data-c=${b.dataset.c}]`).focus(); });
+}
+function pintarMatriz() {
+  const ids = Object.keys(D.regiones), todo = D.capas.flatMap(c => ids.map(i => c.valores[i]));
+  $('matrizP').textContent = t('matrizP')(todo.filter(esNum).length, todo.length, todo.filter(v => v === 'sd').length, todo.filter(v => v === 'nb').length);
+  $('estados').innerHTML = [[muestra('#FFCC00'), 'dato'], [muestra('var(--papel)'), 'ceroL'], [icono('sd'), 'sd'], [icono('nb'), 'nb']].map(([s, k]) => `<li>${s}${t(k)}</li>`).join('');
+  const celda = (c, i) => { const v = c.valores[i], q = esNum(v) ? (v ? '#FFCC00' : 'var(--papel)') : `url(#t-${v})`; return `<td title="${esc(D.regiones[i].nombre)}: ${esc(texto(c, i))}"><svg aria-hidden="true"><rect width="100%" height="100%" fill="${q}" ${v === 0 ? 'stroke="var(--tinta)" stroke-width="2"' : ''}/></svg><span class="sr">${esc(texto(c, i))}</span></td>`; };
+  $('matriz').innerHTML = `<table class="matriz"><colgroup><col class="n">${ids.map(() => '<col>').join('')}</colgroup><thead><tr><th><span class="sr">${t('capa')}</span></th>${ids.map(i => `<th scope="col"><span>${esc(D.regiones[i].nombre)}</span></th>`).join('')}</tr></thead><tbody>${GRUPOS.map(g => `<tr class="grupo"><th scope="colgroup" colspan="17">${t(g)}</th></tr>${D.capas.filter(c => c.grupo === g).map(c => `<tr><th scope="row"><button data-c="${c.id}">${esc(tx(c.titulo))}</button></th>${ids.map(i => celda(c, i)).join('')}</tr>`).join('')}`).join('')}</tbody></table>`;
+  $('matriz').querySelectorAll('button').forEach(b => b.onclick = () => { poner(b.dataset.c); document.querySelector('.obra').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+}
+function pintarTextos() {
+  document.documentElement.lang = lang; document.title = `${t('titulo')} · Roberto Layi`;
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
+  const S = 'https://robertolayi.art/';
+  $('nav').innerHTML = `<a class="mini" href="${S}" aria-label="robertolayi.art"><svg viewBox="0 0 590 595" fill="currentColor" aria-hidden="true"><path d="M0 0H70V212H280V282H0ZM310 0H590V282H520V212H380V282H310ZM380 70V142H520V70ZM0 315H70V385H210V315H280V455H210V595H140V455H0ZM310 315H590V385H520V525H590V595H310V525H450V385H310Z"/><circle cx="245" cy="36" r="35"/><circle cx="35" cy="562" r="35"/></svg></a>${['fichas', 'taller', 'oficina', 'observatorio', 'sobre'].map(k => `<a href="${S}#${k === 'sobre' ? 'sobre-mi' : k}" ${k === 'observatorio' ? 'aria-current="true"' : ''}>${t(k)}</a>`).join('')}<div class="idiomas" role="group" aria-label="Idioma">${Object.keys(T).map(l => `<button data-l="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join('')}</div>`;
+  $('nav').querySelectorAll('[data-l]').forEach(b => b.onclick = () => { lang = b.dataset.l; try { localStorage.setItem('idioma', lang); } catch (e) {} todoDeNuevo(); });
+  $('zonas').innerHTML = t('zonas').map((z, i) => `<button data-z="${i}">${z}</button>`).join('');
+  $('zonas').querySelectorAll('button').forEach(b => b.onclick = () => mapa.fitBounds(ZONAS[b.dataset.z]));
+  $('mapa').setAttribute('aria-label', t('titulo'));
+  $('correo').href = `mailto:${AJUSTES.correo}?subject=${encodeURIComponent(t('asunto'))}`;
+  const [a, m, d] = D.actualizado.split('-').map(Number);
+  $('fecha').textContent = `${t('act')} ${new Date(a, m - 1, d).toLocaleDateString(t('loc'), { day: 'numeric', month: 'long', year: 'numeric' })}. v0.1`;
+  const F = new Map(); D.capas.filter(c => c.fuente).forEach(c => { const k = c.fuente; F.has(k) ? F.get(k).n.push(tx(c.titulo)) : F.set(k, { u: c.url, a: c.anio, n: [tx(c.titulo)] }); });
+  $('fuentes').innerHTML = [...F].map(([f, x]) => `<li><a href="${esc(x.u)}">${esc(f)}</a> (${esc(x.a)}). ${esc(x.n.join(', '))}.</li>`).join('');
+}
+function pintar() { pintarRegiones(); pintarEncima(); pintarPanel(); }
+function poner(id) { capa = D.capas.find(c => c.id === id) || D.capas[0]; try { history.replaceState(null, '', '#' + capa.id); } catch (e) {} pintarListas(); pintar(); }
+function elegir(id) { elegida = elegida === id ? null : id; pintar(); }
+function todoDeNuevo() { pintarTextos(); pintarMatriz(); pintarListas(); pintar(); }
+const leer = async f => { const e = document.getElementById('d-' + f); if (e) return JSON.parse(e.textContent); const r = await fetch('datos/' + f); if (!r.ok) throw new Error(f); return r.json(); };
+Promise.all(['mapa.json', 'escuelas.json', 'regiones.geojson'].map(leer)).then(([d, e, g]) => {
+  D = d; E = e;
+  // Los puntos se dibujan mezclados para que ningún tipo de escuela tape siempre a los otros.
+  mezcla = ADMIN.flatMap(g => E.puntos[g].map((p, i) => [g, p, (i + .5) / E.puntos[g].length])).sort((a, b) => a[2] - b[2]); capa = D.capas.find(c => c.id === location.hash.slice(1)) || D.capas.find(c => c.id === AJUSTES.capaInicial) || D.capas[0];
+  $('sel').onchange = ev => poner(ev.target.value);
+  iniciarMapa(g); todoDeNuevo();
+  let z = mapa.getZoom(); mapa.on('zoomend', () => { if (capa.tipo === 'puntos' && mapa.getZoom() !== z) pintarEncima(); z = mapa.getZoom(); });
+  addEventListener('hashchange', () => { const c = location.hash.slice(1); if (c !== capa.id && D.capas.some(x => x.id === c)) poner(c); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', pintar);
+}).catch(e => { console.error(e); $('lee').textContent = t('error'); });
+</script>
+</body>
+</html>

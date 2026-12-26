@@ -1,0 +1,32 @@
+name: Actualizar mapa
+on:
+  workflow_dispatch:          # botón "Run workflow"
+  schedule:
+    - cron: "0 10 2 * *"      # día 2 de cada mes: revisa si hay un directorio nuevo del Mineduc
+  push:
+    branches: [main]
+    paths: ["datos/**", "programa/**"]   # si editas una cifra, el mapa se rearma solo
+permissions:
+  contents: write
+concurrency: actualizar
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Rearmar con las cifras editadas
+        if: github.event_name == 'push'
+        run: python programa/construir.py
+      - name: Bajar el directorio más nuevo y rearmar
+        if: github.event_name != 'push'
+        run: |
+          sudo apt-get update && sudo apt-get install -y unar p7zip-full
+          python -u programa/construir.py --descargar
+      - name: Guardar cambios
+        run: |
+          git config user.name "actualizador-mapa"
+          git config user.email "actions@users.noreply.github.com"
+          git add datos/escuelas.csv docs/datos
+          git diff --cached --quiet || (git commit -m "Actualiza datos del mapa" && git push)

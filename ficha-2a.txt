@@ -1,0 +1,25 @@
+FICHA 2a · textos para pegar en Pages CMS (borrador para que lo ajustes a tu voz)
+
+Título: Dónde se enseña arte en Chile
+Resumen: Un mapa de lo que las bases públicas registran sobre la educación artística, y de los casilleros que nadie ha llenado.
+Texto:
+El Estado tiene las coordenadas de casi todas las escuelas de Chile. No tiene, o no publica, en cuáles hay un taller de arte, quién lo sostiene ni con qué contrato.
+
+Este mapa junta veintiuna capas: escuelas, museos, bibliotecas, organizaciones comunitarias, horas de clase sin especialista. Donde no hay cifra, el casillero queda a la vista. Hay vacíos porque nadie contó, y otros porque todavía no los hemos buscado: el mapa los distingue.
+
+Es una versión 0.1. Si conoces un taller, una escuela o un registro que falta, escríbeme.
+
+Enlace (url): https://robertolayi.art/mapa-ea/
+Pregunta: ¿Qué sabe el Estado sobre dónde y en qué condiciones se enseña arte, y qué deja sin contar?
+Método: Cruce de registros públicos por región. Cada casillero indica si hay dato, si se buscó sin encontrarlo o si falta buscarlo.
+Fuentes: Ministerio de Educación, Elige Educar, Ministerio de las Culturas, Registro de Museos de Chile, Data Cultura, OpenStreetMap.
+Conecta con: 2, 2b
+Etiquetas: datos abiertos, cartografía
+
+Inglés
+Título: Where art is taught in Chile
+Resumen: A map of what public databases record about arts education, and of the boxes nobody has filled in.
+
+Portugués
+Título: Onde se ensina arte no Chile
+Resumen: Um mapa do que as bases públicas registram sobre a educação artística, e das casas que ninguém preencheu.

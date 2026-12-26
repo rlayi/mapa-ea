@@ -1,0 +1,547 @@
+[
+ {
+  "id": "escuelas",
+  "grupo": "escuela",
+  "tipo": "puntos",
+  "anio": "2026",
+  "fuente": "Directorio oficial de establecimientos educacionales, Ministerio de Educación",
+  "url": "https://datosabiertos.mineduc.cl/directorio-de-establecimientos-educacionales/",
+  "titulo": {
+   "es": "Todas las escuelas",
+   "en": "All schools",
+   "pt": "Todas as escolas"
+  },
+  "lectura": {
+   "es": "Cada punto es un establecimiento en funcionamiento, pintado según quién lo administra. Es el fondo contra el que hay que leer lo demás: el Estado sabe dónde está cada escuela, pero su directorio no dice en cuáles hay un taller de arte ni quién lo sostiene.",
+   "en": "Each dot is a working school, coloured by who runs it. Everything else is read against this background: the State knows where every school is, but its directory does not say which ones have an art studio or who keeps it going.",
+   "pt": "Cada ponto é uma escola em funcionamento, pintada segundo quem a administra. É o fundo contra o qual se lê o resto: o Estado sabe onde está cada escola, mas seu diretório não diz em quais há um ateliê de arte nem quem o sustenta."
+  },
+  "limite": {
+   "es": "El directorio no registra si la escuela imparte artes ni con cuántas horas.",
+   "en": "The directory does not record whether a school teaches art or for how many hours.",
+   "pt": "O diretório não registra se a escola ensina artes nem com quantas horas."
+  },
+  "unidad": {
+   "es": "escuelas",
+   "en": "schools",
+   "pt": "escolas"
+  },
+  "automatica": true
+ },
+ {
+  "id": "nombre_artistico",
+  "grupo": "escuela",
+  "tipo": "nombres",
+  "anio": "2026",
+  "fuente": "Directorio oficial de establecimientos educacionales, Ministerio de Educación; selección propia por nombre",
+  "url": "https://datosabiertos.mineduc.cl/directorio-de-establecimientos-educacionales/",
+  "titulo": {
+   "es": "Escuelas con nombre artístico",
+   "en": "Schools with an art-related name",
+   "pt": "Escolas com nome artístico"
+  },
+  "lectura": {
+   "es": "Escuelas que se nombran artísticas, de cultura o de arte. Nombrarse no es lo mismo que ser reconocida: comparar esta capa con la siguiente abre la pregunta por quién otorga ese título y bajo qué condiciones.",
+   "en": "Schools that call themselves artistic, cultural or art schools. Taking the name is not the same as being recognised: comparing this layer with the next raises the question of who grants the title, and on what terms.",
+   "pt": "Escolas que se nomeiam artísticas, de cultura ou de arte. Nomear-se não é o mesmo que ser reconhecida: comparar esta camada com a seguinte abre a pergunta sobre quem concede esse título e em que condições."
+  },
+  "limite": {
+   "es": "Selección automática por palabras del nombre. Deja fuera escuelas artísticas que no lo dicen y puede incluir otras que solo llevan el nombre.",
+   "en": "Automatic selection by words in the name. It misses art schools that do not say so and may include others that only carry the name.",
+   "pt": "Seleção automática por palavras do nome. Deixa de fora escolas artísticas que não o dizem e pode incluir outras que só levam o nome."
+  },
+  "unidad": {
+   "es": "escuelas",
+   "en": "schools",
+   "pt": "escolas"
+  },
+  "automatica": true
+ },
+ {
+  "id": "escuelas_artisticas",
+  "grupo": "escuela",
+  "tipo": "conteo",
+  "anio": "2016-2018",
+  "fuente": "Ministerio de Educación, recuento de establecimientos con educación artística especializada",
+  "url": "https://artistica.mineduc.cl/estudios/",
+  "titulo": {
+   "es": "Escuelas artísticas especializadas",
+   "en": "Specialised art schools",
+   "pt": "Escolas artísticas especializadas"
+  },
+  "lectura": {
+   "es": "Treinta y siete en todo el país. O’Higgins, Aysén y Magallanes figuran sin ninguna. No encontramos una nómina pública más reciente.",
+   "en": "Thirty-seven in the whole country. O’Higgins, Aysén and Magallanes appear with none. We found no more recent public list.",
+   "pt": "Trinta e sete em todo o país. O’Higgins, Aysén e Magallanes aparecem sem nenhuma. Não encontramos uma lista pública mais recente."
+  },
+  "limite": {
+   "es": "Dato vencido. Ñuble se contaba dentro de Biobío, por eso aparece sin dato.",
+   "en": "Outdated. Ñuble was still counted as part of Biobío, so it appears as no data.",
+   "pt": "Dado vencido. Ñuble era contada dentro de Biobío, por isso aparece sem dado."
+  },
+  "unidad": {
+   "es": "escuelas",
+   "en": "schools",
+   "pt": "escolas"
+  },
+  "total": 37
+ },
+ {
+  "id": "talleres_escolares",
+  "grupo": "escuela",
+  "tipo": "conteo",
+  "anio": "",
+  "fuente": "",
+  "url": "",
+  "titulo": {
+   "es": "Talleres artísticos en escuelas",
+   "en": "Art workshops in schools",
+   "pt": "Oficinas artísticas em escolas"
+  },
+  "lectura": {
+   "es": "Todavía no lo buscamos. El casillero queda abierto para que se note.",
+   "en": "We have not looked for this yet. The box stays open so that it shows.",
+   "pt": "Ainda não procuramos. A casa fica aberta para que se note."
+  }
+ },
+ {
+  "id": "superior_artes",
+  "grupo": "escuela",
+  "tipo": "conteo",
+  "anio": "",
+  "fuente": "",
+  "url": "",
+  "titulo": {
+   "es": "Educación superior en artes",
+   "en": "Higher education in the arts",
+   "pt": "Ensino superior em artes"
+  },
+  "lectura": {
+   "es": "Todavía no lo buscamos. La fuente por revisar es el Servicio de Información de Educación Superior (SIES).",
+   "en": "We have not looked for this yet. The source to check is Chile’s higher education information service (SIES).",
+   "pt": "Ainda não procuramos. A fonte a revisar é o serviço de informação do ensino superior do Chile (SIES)."
+  }
+ },
+ {
+  "id": "deficit_especialistas",
+  "grupo": "trabajo",
+  "tipo": "porcentaje",
+  "anio": "2024",
+  "fuente": "Centro de Estudios Mineduc y Elige Educar (2025), Informe Déficit Docente 2024, anexo 6",
+  "url": "https://eligeeducar.cl/content/uploads/2025/09/Informe-Deficit-Docente-2024.pdf",
+  "titulo": {
+   "es": "Horas de artes sin especialista",
+   "en": "Art hours without a specialist",
+   "pt": "Horas de artes sem especialista"
+  },
+  "lectura": {
+   "es": "Porcentaje de las horas de Educación Artística de enseñanza media para las que falta un docente con el título de la especialidad. En Tarapacá es más de la mitad.",
+   "en": "Share of secondary-school arts hours lacking a teacher qualified in the subject. In Tarapacá it is more than half.",
+   "pt": "Porcentagem das horas de Educação Artística do ensino médio para as quais falta docente formado na especialidade. Em Tarapacá é mais da metade."
+  },
+  "limite": {
+   "es": "Mide horas, no personas. No dice con qué contrato trabaja quien sí está.",
+   "en": "It measures hours, not people. It does not say what contract those who are there work under.",
+   "pt": "Mede horas, não pessoas. Não diz com que contrato trabalha quem está."
+  },
+  "unidad": {
+   "es": "%",
+   "en": "%",
+   "pt": "%"
+  },
+  "extra": "deficit_especialistas_horas"
+ },
+ {
+  "id": "sueldos_rotacion",
+  "grupo": "trabajo",
+  "tipo": "conteo",
+  "anio": "",
+  "fuente": "",
+  "url": "",
+  "titulo": {
+   "es": "Contrato, sueldo y rotación del profesorado de artes",
+   "en": "Contracts, pay and turnover of art teachers",
+   "pt": "Contrato, salário e rotatividade de docentes de artes"
+  },
+  "lectura": {
+   "es": "Buscamos cifras por región y no las encontramos. Se cuentan los museos; no se cuenta a quienes enseñan.",
+   "en": "We looked for figures by region and found none. Museums are counted; those who teach are not.",
+   "pt": "Procuramos cifras por região e não as encontramos. Contam-se os museus; não se conta quem ensina."
+  },
+  "limite": {
+   "es": "Puede existir en bases internas. Es materia de solicitud de transparencia.",
+   "en": "It may exist in internal databases. It calls for a freedom of information request.",
+   "pt": "Pode existir em bases internas. É matéria de pedido de acesso à informação."
+  }
+ },
+ {
+  "id": "artistas_educadores",
+  "grupo": "trabajo",
+  "tipo": "conteo",
+  "anio": "2024",
+  "fuente": "Mesa Regional de Educación Artística de Atacama, catastro digital",
+  "url": "https://www.cultura.gob.cl/wp-content/uploads/2025/10/catastro-digital-de-educadores-organizaciones-e-instituciones-que-promueven-la-educacion-artistica-en-el-sistema-no-formal-2024.pdf",
+  "titulo": {
+   "es": "Artistas educadores fuera de la escuela",
+   "en": "Artist-educators outside schools",
+   "pt": "Artistas educadores fora da escola"
+  },
+  "lectura": {
+   "es": "Solo Atacama los contó: 141 personas. Una región demuestra que se puede; quince siguen sin cifra.",
+   "en": "Only Atacama counted them: 141 people. One region proves it can be done; fifteen still have no figure.",
+   "pt": "Só Atacama os contou: 141 pessoas. Uma região mostra que é possível; quinze seguem sem cifra."
+  },
+  "limite": {
+   "es": "Catastro de inscripción voluntaria.",
+   "en": "Voluntary registration survey.",
+   "pt": "Cadastro de inscrição voluntária."
+  },
+  "unidad": {
+   "es": "personas",
+   "en": "people",
+   "pt": "pessoas"
+  }
+ },
+ {
+  "id": "museos",
+  "grupo": "espacios",
+  "tipo": "conteo",
+  "anio": "consulta 2026",
+  "fuente": "Registro de Museos de Chile, Subdirección Nacional de Museos",
+  "url": "https://www.registromuseoschile.cl/663/w3-article-77408.html",
+  "titulo": {
+   "es": "Museos",
+   "en": "Museums",
+   "pt": "Museus"
+  },
+  "lectura": {
+   "es": "Museos inscritos en el registro nacional. Un museo en el mapa no prueba que ahí se enseñe.",
+   "en": "Museums listed in the national register. A museum on the map does not prove that anyone teaches there.",
+   "pt": "Museus inscritos no registro nacional. Um museu no mapa não prova que ali se ensine."
+  },
+  "limite": {
+   "es": "Registro voluntario. La página de origen no informa su fecha de actualización.",
+   "en": "Voluntary register. The source page gives no update date.",
+   "pt": "Registro voluntário. A página de origem não informa a data de atualização."
+  },
+  "unidad": {
+   "es": "museos",
+   "en": "museums",
+   "pt": "museus"
+  },
+  "total": 485
+ },
+ {
+  "id": "galerias_salas",
+  "grupo": "espacios",
+  "tipo": "conteo",
+  "anio": "2021",
+  "fuente": "III Catastro Nacional de Espacios Públicos y Privados de Uso Cultural 2021, Ministerio de las Culturas, vía Atlas de Data Cultura",
+  "url": "https://datacultura.org/atlas/datos/",
+  "titulo": {
+   "es": "Galerías y salas de exposición",
+   "en": "Galleries and exhibition rooms",
+   "pt": "Galerias e salas de exposição"
+  },
+  "lectura": {
+   "es": "Menos de cincuenta en todo Chile. La cifra habla más del catastro que de las galerías.",
+   "en": "Fewer than fifty in all of Chile. The figure says more about the survey than about the galleries.",
+   "pt": "Menos de cinquenta em todo o Chile. A cifra fala mais do cadastro que das galerias."
+  },
+  "limite": {
+   "es": "No incluye espacios sin ubicación verificada; por eso la suma puede quedar bajo el total del catastro.",
+   "en": "Spaces without a verified location are left out, so the sum can fall below the survey total.",
+   "pt": "Não inclui espaços sem localização verificada; por isso a soma pode ficar abaixo do total do cadastro."
+  },
+  "unidad": {
+   "es": "espacios",
+   "en": "spaces",
+   "pt": "espaços"
+  }
+ },
+ {
+  "id": "centros_culturales",
+  "grupo": "espacios",
+  "tipo": "conteo",
+  "anio": "2021",
+  "fuente": "III Catastro Nacional de Espacios Públicos y Privados de Uso Cultural 2021, Ministerio de las Culturas, vía Atlas de Data Cultura",
+  "url": "https://datacultura.org/atlas/datos/",
+  "titulo": {
+   "es": "Centros culturales",
+   "en": "Cultural centres",
+   "pt": "Centros culturais"
+  },
+  "lectura": {
+   "es": "Centros culturales, casas de la cultura y Centros de Creación (Cecrea).",
+   "en": "Cultural centres, houses of culture and creation centres for young people (Cecrea).",
+   "pt": "Centros culturais, casas de cultura e Centros de Criação (Cecrea)."
+  },
+  "limite": {
+   "es": "No incluye espacios sin ubicación verificada; por eso la suma puede quedar bajo el total del catastro.",
+   "en": "Spaces without a verified location are left out, so the sum can fall below the survey total.",
+   "pt": "Não inclui espaços sem localização verificada; por isso a soma pode ficar abaixo do total do cadastro."
+  },
+  "unidad": {
+   "es": "centros",
+   "en": "centres",
+   "pt": "centros"
+  }
+ },
+ {
+  "id": "teatros",
+  "grupo": "espacios",
+  "tipo": "conteo",
+  "anio": "2021",
+  "fuente": "III Catastro Nacional de Espacios Públicos y Privados de Uso Cultural 2021, Ministerio de las Culturas, vía Atlas de Data Cultura",
+  "url": "https://datacultura.org/atlas/datos/",
+  "titulo": {
+   "es": "Teatros y salas de concierto",
+   "en": "Theatres and concert halls",
+   "pt": "Teatros e salas de concerto"
+  },
+  "lectura": {
+   "es": "Teatros, salas de teatro y salas de concierto registradas.",
+   "en": "Registered theatres, stages and concert halls.",
+   "pt": "Teatros, salas de teatro e salas de concerto registradas."
+  },
+  "limite": {
+   "es": "No incluye espacios sin ubicación verificada; por eso la suma puede quedar bajo el total del catastro.",
+   "en": "Spaces without a verified location are left out, so the sum can fall below the survey total.",
+   "pt": "Não inclui espaços sem localização verificada; por isso a soma pode ficar abaixo do total do cadastro."
+  },
+  "unidad": {
+   "es": "salas",
+   "en": "venues",
+   "pt": "salas"
+  }
+ },
+ {
+  "id": "bibliotecas",
+  "grupo": "espacios",
+  "tipo": "conteo",
+  "anio": "2021",
+  "fuente": "III Catastro Nacional de Espacios Públicos y Privados de Uso Cultural 2021, Ministerio de las Culturas, vía Atlas de Data Cultura",
+  "url": "https://datacultura.org/atlas/datos/",
+  "titulo": {
+   "es": "Bibliotecas",
+   "en": "Libraries",
+   "pt": "Bibliotecas"
+  },
+  "lectura": {
+   "es": "Bibliotecas que respondieron el catastro cultural.",
+   "en": "Libraries that answered the cultural survey.",
+   "pt": "Bibliotecas que responderam ao cadastro cultural."
+  },
+  "limite": {
+   "es": "No incluye espacios sin ubicación verificada; por eso la suma puede quedar bajo el total del catastro.",
+   "en": "Spaces without a verified location are left out, so the sum can fall below the survey total.",
+   "pt": "Não inclui espaços sem localização verificada; por isso a soma pode ficar abaixo do total do cadastro."
+  },
+  "unidad": {
+   "es": "bibliotecas",
+   "en": "libraries",
+   "pt": "bibliotecas"
+  }
+ },
+ {
+  "id": "puntos_cultura",
+  "grupo": "comunidad",
+  "tipo": "conteo",
+  "anio": "2023-2026",
+  "fuente": "Programa Puntos de Cultura Comunitaria, Ministerio de las Culturas, vía Atlas de Data Cultura",
+  "url": "https://datacultura.org/atlas/datos/",
+  "titulo": {
+   "es": "Puntos de Cultura Comunitaria",
+   "en": "Community Culture Points",
+   "pt": "Pontos de Cultura Comunitária"
+  },
+  "lectura": {
+   "es": "Organizaciones comunitarias validadas por el Ministerio. Aquí la Metropolitana pesa mucho menos que en museos o galerías.",
+   "en": "Community organisations validated by the Ministry. Here Santiago weighs far less than it does in museums or galleries.",
+   "pt": "Organizações comunitárias validadas pelo Ministério. Aqui a Metropolitana pesa muito menos que em museus ou galerias."
+  },
+  "limite": {
+   "es": "Solo figuran las que se inscribieron y fueron validadas. Son 576; aquí se cuentan las 571 que declaran su comuna.",
+   "en": "Only those that applied and were validated appear. There are 576; the 571 that state their municipality are counted here.",
+   "pt": "Só figuram as que se inscreveram e foram validadas. São 576; aqui se contam as 571 que declaram sua comuna."
+  },
+  "unidad": {
+   "es": "organizaciones",
+   "en": "organisations",
+   "pt": "organizações"
+  },
+  "total": 571
+ },
+ {
+  "id": "puntos_financiados",
+  "grupo": "comunidad",
+  "tipo": "conteo",
+  "anio": "2026",
+  "fuente": "Puntos de Cultura Comunitaria, planes de fortalecimiento 2026",
+  "url": "https://puntos.cultura.gob.cl/ministerio-de-las-culturas-selecciona-271-puntos-de-cultura-comunitaria-para-financiar-sus-planes-de-fortalecimiento/",
+  "titulo": {
+   "es": "Puntos de Cultura con financiamiento",
+   "en": "Culture Points with funding",
+   "pt": "Pontos de Cultura com financiamento"
+  },
+  "lectura": {
+   "es": "De 576 organizaciones reconocidas, 271 recibieron dinero en 2026: $2.733 millones en total, unos diez millones por organización.",
+   "en": "Of 576 recognised organisations, 271 received money in 2026: 2,733 million pesos in all, about ten million each.",
+   "pt": "De 576 organizações reconhecidas, 271 receberam dinheiro em 2026: 2.733 milhões de pesos no total, cerca de dez milhões cada uma."
+  },
+  "limite": {
+   "es": "Fondo concursable de un año. No mide financiamiento permanente.",
+   "en": "One-year competitive fund. It does not measure permanent funding.",
+   "pt": "Fundo concorrencial de um ano. Não mede financiamento permanente."
+  },
+  "unidad": {
+   "es": "organizaciones",
+   "en": "organisations",
+   "pt": "organizações"
+  },
+  "total": 271
+ },
+ {
+  "id": "organizaciones",
+  "grupo": "comunidad",
+  "tipo": "conteo",
+  "anio": "2021",
+  "fuente": "Registro de Agentes Culturales, Artísticos y Patrimoniales, Ministerio de las Culturas, vía Atlas de Data Cultura",
+  "url": "https://datacultura.org/atlas/datos/",
+  "titulo": {
+   "es": "Organizaciones culturales",
+   "en": "Cultural organisations",
+   "pt": "Organizações culturais"
+  },
+  "lectura": {
+   "es": "Organizaciones que se inscribieron en el registro ministerial durante 2021.",
+   "en": "Organisations that signed up to the ministry’s register in 2021.",
+   "pt": "Organizações que se inscreveram no registro ministerial em 2021."
+  },
+  "limite": {
+   "es": "Inscripción voluntaria. No todas trabajan en educación.",
+   "en": "Voluntary registration. Not all of them work in education.",
+   "pt": "Inscrição voluntária. Nem todas trabalham em educação."
+  },
+  "unidad": {
+   "es": "organizaciones",
+   "en": "organisations",
+   "pt": "organizações"
+  }
+ },
+ {
+  "id": "academias_talleres",
+  "grupo": "comunidad",
+  "tipo": "conteo",
+  "anio": "2024",
+  "fuente": "Mesa Regional de Educación Artística de Atacama, catastro digital",
+  "url": "https://www.cultura.gob.cl/wp-content/uploads/2025/10/catastro-digital-de-educadores-organizaciones-e-instituciones-que-promueven-la-educacion-artistica-en-el-sistema-no-formal-2024.pdf",
+  "titulo": {
+   "es": "Academias y talleres independientes",
+   "en": "Independent academies and workshops",
+   "pt": "Academias e ateliês independentes"
+  },
+  "lectura": {
+   "es": "El taller de barrio, la academia en el living, la sede vecinal. Solo Atacama tiene una cifra: 38.",
+   "en": "The neighbourhood workshop, the academy in a living room, the community hall. Only Atacama has a figure: 38.",
+   "pt": "O ateliê de bairro, a academia na sala de casa, a sede de moradores. Só Atacama tem uma cifra: 38."
+  },
+  "limite": {
+   "es": "Catastro de inscripción voluntaria.",
+   "en": "Voluntary registration survey.",
+   "pt": "Cadastro de inscrição voluntária."
+  },
+  "unidad": {
+   "es": "organizaciones",
+   "en": "organisations",
+   "pt": "organizações"
+  }
+ },
+ {
+  "id": "orquestas_coros",
+  "grupo": "comunidad",
+  "tipo": "conteo",
+  "anio": "",
+  "fuente": "",
+  "url": "",
+  "titulo": {
+   "es": "Orquestas, coros y elencos",
+   "en": "Orchestras, choirs and ensembles",
+   "pt": "Orquestras, coros e elencos"
+  },
+  "lectura": {
+   "es": "Buscamos una cifra por región y no la encontramos.",
+   "en": "We looked for a figure by region and did not find one.",
+   "pt": "Procuramos uma cifra por região e não a encontramos."
+  }
+ },
+ {
+  "id": "cultores",
+  "grupo": "comunidad",
+  "tipo": "conteo",
+  "anio": "",
+  "fuente": "",
+  "url": "",
+  "titulo": {
+   "es": "Cultores y saberes originarios",
+   "en": "Tradition bearers and Indigenous knowledge",
+   "pt": "Mestres e saberes originários"
+  },
+  "lectura": {
+   "es": "Todavía no lo buscamos. La fuente por revisar es el registro de patrimonio inmaterial (SIGPA). Aquí el mapa repite, por ahora, el borrado que quisiera mostrar.",
+   "en": "We have not looked for this yet. The source to check is the intangible heritage register (SIGPA). For now the map repeats the erasure it sets out to show.",
+   "pt": "Ainda não procuramos. A fonte a revisar é o registro de patrimônio imaterial (SIGPA). Aqui o mapa repete, por enquanto, o apagamento que gostaria de mostrar."
+  },
+  "limite": {
+   "es": "Cuando se agregue, irá por comuna y sin ubicaciones exactas.",
+   "en": "When added, it will be shown by municipality, without exact locations.",
+   "pt": "Quando for incluído, irá por comuna e sem localizações exatas."
+  }
+ },
+ {
+  "id": "fiestas",
+  "grupo": "comunidad",
+  "tipo": "conteo",
+  "anio": "",
+  "fuente": "",
+  "url": "",
+  "titulo": {
+   "es": "Fiestas populares",
+   "en": "Popular festivities",
+   "pt": "Festas populares"
+  },
+  "lectura": {
+   "es": "Todavía no lo buscamos.",
+   "en": "We have not looked for this yet.",
+   "pt": "Ainda não procuramos."
+  }
+ },
+ {
+  "id": "participacion",
+  "grupo": "comunidad",
+  "tipo": "porcentaje",
+  "anio": "2024",
+  "fuente": "Encuesta Nacional de Participación Cultural y Comportamiento Lector 2024, Ministerio de las Culturas e INE",
+  "url": "https://www.cultura.gob.cl/participacioncultural/",
+  "titulo": {
+   "es": "Participación cultural",
+   "en": "Cultural participation",
+   "pt": "Participação cultural"
+  },
+  "lectura": {
+   "es": "El comunicado oficial publicó las tres regiones más altas y las tres más bajas. Las otras diez quedaron en blanco, y así quedan aquí.",
+   "en": "The official release gave the three highest and the three lowest regions. The other ten were left blank, and so they are here.",
+   "pt": "O comunicado oficial publicou as três regiões mais altas e as três mais baixas. As outras dez ficaram em branco, e assim ficam aqui."
+  },
+  "limite": {
+   "es": "Las cifras restantes pueden estar en la base de datos de la encuesta, que no hemos revisado.",
+   "en": "The remaining figures may be in the survey database, which we have not checked.",
+   "pt": "As cifras restantes podem estar na base de dados da pesquisa, que não revisamos."
+  },
+  "unidad": {
+   "es": "%",
+   "en": "%",
+   "pt": "%"
+  }
+ }
+]
