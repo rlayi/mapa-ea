@@ -43,7 +43,7 @@ h1,h2,h3{font-family:"Big Shoulders Display",Archivo,sans-serif;font-weight:800;
 .marco{position:sticky;top:45px}
 #mapa{height:calc(100vh - 45px);min-height:560px;max-height:940px;background:var(--gris-claro);font:inherit}
 /* medio pixel extra: tapa las líneas entre cuadros del fondo */
-.leaflet-container .leaflet-tile{width:256.6px!important;height:256.6px!important}
+.leaflet-container .leaflet-tile{width:256.6px!important;height:256.6px!important;mix-blend-mode:normal!important}
 .leaflet-tile-pane{filter:grayscale(1) contrast(.85) brightness(1.08)}
 @media(prefers-color-scheme:dark){.leaflet-tile-pane{filter:grayscale(1) invert(1) contrast(.8) brightness(.8)}}
 .leaflet-container a.leaflet-control-zoom-in,.leaflet-container a.leaflet-control-zoom-out{border-radius:0;background:var(--papel);color:var(--tinta);border-color:var(--tinta)}
